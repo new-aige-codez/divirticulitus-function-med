@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diverticulitis Root Cause Plan — Post-Flare Protocol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07091A;
+    --bg-paper: #0E1226;
+    --bg-card: #131830;
+    --bg-elevated: #1A1F3A;
+    --ink: #ECE7D4;
+    --ink-soft: #B8B5A8;
+    --ink-mute: #7B7A6E;
+    --rule: #232847;
+    --rule-soft: #1B1F38;
+    --green: #8FBF8C;
+    --green-deep: #6FA66E;
+    --terracotta: #E89272;
+    --terracotta-deep: #C97757;
+    --amber: #E8B860;
+    --crimson: #E07260;
+    --gold: #D4B26A;
+    --shadow: 0 1px 0 rgba(0,0,0,0.2), 0 12px 32px -16px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    background-image:
+      radial-gradient(at 15% 0%, rgba(232, 146, 114, 0.06) 0%, transparent 45%),
+      radial-gradient(at 85% 100%, rgba(143, 191, 140, 0.05) 0%, transparent 45%),
+      radial-gradient(at 50% 50%, rgba(212, 178, 106, 0.02) 0%, transparent 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 3px);
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  header {
+    padding: 64px 0 36px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0;
+  }
+
+  h1 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 300;
+  }
+
+  .subtitle {
+    font-family: 'Inter Tight', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+    max-width: 600px;
+  }
+
+  .tabs-wrapper {
+    position: sticky;
+    top: 0;
+    background: rgba(7, 9, 26, 0.92);
+    z-index: 10;
+    border-bottom: 1px solid var(--rule);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    padding: 18px 0;
+    margin-right: 28px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mute);
+    cursor: pointer;
+    position: relative;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .tab:hover { color: var(--ink-soft); }
+  .tab.active { color: var(--ink); }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--terracotta);
+    box-shadow: 0 0 12px rgba(232, 146, 114, 0.4);
+  }
+
+  .tab-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    margin-right: 8px;
+    font-weight: 400;
+  }
+
+  .panel {
+    display: none;
+    padding: 56px 0 32px;
+    animation: fadeUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    margin-bottom: 48px;
+    max-width: 720px;
+  }
+
+  .panel-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .panel h2 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: clamp(30px, 4.5vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .panel h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 300;
+  }
+
+  .panel-lead {
+    font-family: 'Inter Tight', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 19px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-label .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(143, 191, 140, 0.5);
+  }
+
+  .card-label.warning .dot { background: var(--amber); box-shadow: 0 0 8px rgba(232, 184, 96, 0.5); }
+  .card-label.danger .dot { background: var(--crimson); box-shadow: 0 0 8px rgba(224, 114, 96, 0.5); }
+  .card-label.info .dot { background: var(--terracotta); box-shadow: 0 0 8px rgba(232, 146, 114, 0.5); }
+
+  .card h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .card h4 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--green);
+    margin: 24px 0 10px;
+  }
+
+  .card p, .card li {
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 8px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .card ul.check li::before {
+    content: '✓';
+    background: none;
+    width: auto;
+    height: auto;
+    color: var(--green);
+    font-weight: 600;
+    top: 0;
+    font-size: 14px;
+  }
+
+  .card ul.cross li::before {
+    content: '✕';
+    background: none;
+    width: auto;
+    height: auto;
+    color: var(--crimson);
+    font-weight: 600;
+    top: 0;
+    font-size: 13px;
+  }
+
+  .er-banner {
+    background: linear-gradient(180deg, #2A1414, #1F0E0E);
+    border: 1px solid #4A2424;
+    color: #F5E8DC;
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(224, 114, 96, 0.06);
+  }
+
+  .er-banner::before {
+    content: 'EMERGENCY';
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    opacity: 0.7;
+  }
+
+  .er-banner h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: #F5E8DC;
+  }
+
+  .er-banner ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .er-banner ul li {
+    color: #D8C8B8;
+    padding-left: 22px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .er-banner ul li::before {
+    content: '!';
+    position: absolute;
+    left: 0;
+    color: var(--crimson);
+    font-weight: 700;
+  }
+
+  .er-banner .closing {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #4A2424;
+    font-family: 'Inter Tight', sans-serif;
+    font-style: italic;
+    color: #D8C8B8;
+  }
+
+  .phase-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+
+  .phase {
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .phase-header {
+    padding: 24px 32px;
+    background: linear-gradient(135deg, #1F2D40, #182234);
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .phase-header.amber {
+    background: linear-gradient(135deg, #3D2F18, #2D2210);
+    border-bottom-color: #5A4520;
+  }
+  .phase-header.terracotta {
+    background: linear-gradient(135deg, #3D211A, #2D170F);
+    border-bottom-color: #5A2D20;
+  }
+
+  .phase-header h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .phase-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+
+  .phase-body {
+    padding: 28px 32px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .phase-body.dual { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+
+  .phase-section h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .phase-section ul { list-style: none; padding: 0; }
+  .phase-section ul li { color: var(--ink-soft); }
+
+  .script-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 0 4px 4px 0;
+    padding: 36px 40px;
+    margin: 32px 0;
+    box-shadow: var(--shadow), 0 0 80px rgba(232, 146, 114, 0.04);
+    position: relative;
+  }
+
+  .script-card::before {
+    content: '"';
+    position: absolute;
+    top: -8px;
+    left: 16px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 80px;
+    color: var(--terracotta);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .script-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    margin-bottom: 20px;
+  }
+
+  .script-card p {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .script-card .test-item {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .script-card .test-item strong {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--green);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .script-card .test-item em {
+    font-style: italic;
+    color: var(--ink-mute);
+    font-size: 13px;
+  }
+
+  ul.blood-panel {
+    margin: 4px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.blood-panel li.test-row {
+    padding: 8px 0 8px 6px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  ul.blood-panel li.test-row:last-child { border-bottom: none; }
+
+  .test-row-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    transition: color 0.15s;
+    text-align: left;
+  }
+
+  ul.blood-panel li.test-row:hover .test-row-top { color: var(--gold); }
+  ul.blood-panel li.test-row:hover .test-hint { border-color: var(--gold); color: var(--gold); }
+
+  .test-hint {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-mute);
+    color: var(--ink-mute);
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .test-desc {
+    display: none;
+    font-size: 13px;
+    color: var(--ink-mute);
+    font-style: italic;
+    line-height: 1.65;
+    padding: 8px 12px;
+    margin-top: 6px;
+    background: rgba(212,175,55,0.05);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 3px 3px 0;
+  }
+
+  li.test-row.open .test-desc { display: block; }
+  li.test-row.open .test-hint { border-color: var(--gold); color: var(--gold); }
+
+  .table-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: var(--shadow);
+    margin: 24px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+  }
+
+  @media (max-width: 640px) {
+    table { min-width: 0; }
+    thead { display: none; }
+    table tr {
+      display: block;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    table tr:last-child { border-bottom: none; }
+    table td {
+      display: block;
+      padding: 8px 0;
+      border-bottom: none;
+      font-size: 14px;
+    }
+    table td::before {
+      content: attr(data-label);
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    table td:first-child {
+      padding-top: 0;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    table td:first-child::before {
+      display: none;
+    }
+    table td.cost::before {
+      color: var(--green);
+    }
+  }
+
+  th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    text-align: left;
+    padding: 18px 20px;
+    background: var(--bg-paper);
+    border-bottom: 1px solid var(--rule);
+    font-weight: 500;
+  }
+
+  td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 14.5px;
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  td strong {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  td.cost {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  @media (max-width: 640px) {
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+  }
+
+  .timeline-when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--terracotta);
+    padding-top: 4px;
+    position: relative;
+  }
+
+  .timeline-content h4 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .timeline-content ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline-content ul li {
+    padding-left: 18px;
+    position: relative;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+    font-size: 14.5px;
+  }
+
+  .timeline-content ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  .root-cause {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .root-cause.expanded { border-color: rgba(232, 146, 114, 0.3); }
+
+  .root-cause-header {
+    padding: 24px 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: background 0.2s ease;
+    user-select: none;
+  }
+
+  .root-cause-header:hover { background: var(--bg-paper); }
+
+  .root-cause-num {
+    font-family: 'Inter Tight', sans-serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--terracotta);
+    font-weight: 400;
+    min-width: 36px;
+  }
+
+  .root-cause-title { flex: 1; }
+
+  .root-cause-title h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .root-cause-title .tagline {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+
+  .toggle-icon {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 24px;
+    color: var(--green);
+    transition: transform 0.3s ease;
+    line-height: 1;
+  }
+
+  .root-cause.expanded .toggle-icon { transform: rotate(45deg); }
+
+  .root-cause-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .root-cause.expanded .root-cause-body { max-height: 1500px; }
+
+  .root-cause-body-inner {
+    padding: 0 28px 28px;
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+  }
+
+  .rc-section { margin-bottom: 20px; }
+  .rc-section:last-child { margin-bottom: 0; }
+
+  .rc-section .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .rc-section p {
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-size: 14.5px;
+  }
+
+  .rc-section p em {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .rc-triggers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .trigger-tag {
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .callout {
+    background: linear-gradient(180deg, rgba(143, 191, 140, 0.06), rgba(143, 191, 140, 0.02));
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--green);
+    border-radius: 0 4px 4px 0;
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+
+  .callout.warning {
+    border-left-color: var(--amber);
+    background: linear-gradient(180deg, rgba(232, 184, 96, 0.06), rgba(232, 184, 96, 0.02));
+  }
+
+  .callout.terracotta {
+    border-left-color: var(--terracotta);
+    background: linear-gradient(180deg, rgba(232, 146, 114, 0.06), rgba(232, 146, 114, 0.02));
+  }
+
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .callout.warning .callout-label { color: var(--amber); }
+  .callout.terracotta .callout-label { color: var(--terracotta); }
+
+  .callout p {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .callout p em { font-style: italic; color: var(--green); }
+  .callout.warning p em { color: var(--amber); }
+  .callout.terracotta p em { color: var(--terracotta); }
+
+  .expect-row {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 760px) {
+    .expect-row { grid-template-columns: 1.2fr 1fr 1.2fr; }
+  }
+
+  .expect-col .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .expect-col h4 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .expect-col p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .panel-footer {
+    margin-top: 64px;
+    padding: 40px 0 32px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .panel-footer .ornament {
+    font-family: 'Inter Tight', sans-serif;
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 18px;
+    letter-spacing: 1em;
+    opacity: 0.6;
+  }
+
+  .panel-footer p {
+    font-family: 'Inter Tight', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .panel-footer p em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+
+  footer.site-footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px 0;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  footer.site-footer .disclaimer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .grid-2 {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 24px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-divider span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  @media print {
+    .tabs-wrapper { display: none; }
+    .panel { display: block !important; page-break-after: always; }
+  }
+
+  /* ===== PATTERN CARDS ===== */
+  .pattern-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--green);
+    border-radius: 0 4px 4px 0;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .pattern-card.amber-border { border-left-color: var(--amber); }
+  .pattern-card.terracotta-border { border-left-color: var(--terracotta); }
+  .pattern-card.crimson-border { border-left-color: var(--crimson); }
+
+  .pattern-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pattern-name {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .frequency-tier {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .frequency-tier.most-common { color: var(--green); border-color: rgba(143,191,140,0.35); background: rgba(143,191,140,0.07); }
+  .frequency-tier.common { color: var(--amber); border-color: rgba(232,184,96,0.35); background: rgba(232,184,96,0.07); }
+  .frequency-tier.severe { color: var(--crimson); border-color: rgba(224,114,96,0.35); background: rgba(224,114,96,0.07); }
+
+  .pattern-desc {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .pattern-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .pattern-causes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .pattern-history {
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.6;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+
+  /* ===== PREVALENCE BADGE ===== */
+  .prevalence-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green);
+    background: rgba(143, 191, 140, 0.08);
+    border: 1px solid rgba(143, 191, 140, 0.25);
+    border-radius: 100px;
+    padding: 3px 10px;
+    margin-top: 8px;
+    letter-spacing: 0.03em;
+  }
+  .prevalence-note {
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    margin-top: 8px;
+    line-height: 1.45;
+    font-style: italic;
+  }
+  .prevalence-note a.cite {
+    font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(212, 178, 106, 0.4);
+  }
+  .prevalence-note a.cite:hover { border-bottom-color: var(--gold); }
+
+  /* ===== HYPERLINKS ===== */
+  a.link {
+    color: var(--terracotta);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232, 146, 114, 0.3);
+    transition: border-color 0.2s ease, color 0.2s ease;
+    font-weight: 500;
+  }
+
+  a.link:hover {
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+  }
+
+  td a.link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  /* ===== RESOURCES ===== */
+  .resource-group {
+    margin-bottom: 36px;
+  }
+
+  .resource-group-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .resource-group-desc {
+    font-family: 'Inter Tight', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 15px;
+    color: var(--ink-mute);
+    margin-bottom: 20px;
+  }
+
+  .resource-list {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .resource-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--rule-soft);
+    align-items: center;
+  }
+
+  .resource-item:last-child { border-bottom: none; }
+
+  @media (max-width: 640px) {
+    .resource-item { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  .resource-name {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .resource-tier {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 3px 8px;
+    border-radius: 100px;
+    background: var(--bg-elevated);
+    color: var(--gold);
+    border: 1px solid var(--rule);
+    font-weight: 500;
+  }
+
+  .resource-tier.specialized {
+    color: var(--green);
+    border-color: rgba(143, 191, 140, 0.3);
+  }
+
+  .resource-tier.general {
+    color: var(--ink-mute);
+  }
+
+  .resource-detail {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .resource-detail a.link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Diverticulitis,<br><em>at the root.</em></h1>
+    <p class="subtitle">Effective protocol to go beyond standard western medicine, and actually treat it for good.</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="roadmap">Roadmap</button>
+      <button class="tab" data-tab="diet">Diet Protocol</button>
+      <button class="tab" data-tab="script">Doctor Tests</button>
+      <button class="tab" data-tab="antibiotics">Antibiotics</button>
+      <button class="tab" data-tab="tests">Self-Order Tests</button>
+      <button class="tab" data-tab="causes">Root Causes</button>
+      <button class="tab" data-tab="expect">What to Expect</button>
+      <button class="tab" data-tab="resources">Resources</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="panel active" id="overview">
+  <div class="er-banner">
+    <h3>First — is this an ER situation?</h3>
+    <p style="margin-bottom: 16px; color: #D8C8B8;">Go to the ER immediately if any of the following are present:</p>
+    <ul>
+      <li>Fever over 101°F</li>
+      <li>Severe or worsening abdominal pain</li>
+      <li>Vomiting and unable to keep fluids down</li>
+      <li>Rigid or board-hard abdomen</li>
+      <li>Blood in stool</li>
+    </ul>
+    <p class="closing">If none of the above — follow this plan and see a doctor within 24–48 hours.</p>
+  </div>
+
+  <div class="panel-header">
+    <h2>The flare is the wake-up call. <em>Not the problem.</em></h2>
+    <p class="panel-lead">The problem is what's been building in the gut long before yesterday. The goal now is to use this moment to finally get the full picture — and hand it to someone who knows what to do with it.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label info"><span class="dot"></span>The Conventional Path</div>
+      <h3>What standard care will offer</h3>
+      <p>Antibiotics during flares, eventual colonoscopy surveillance, generic "eat more fiber" advice, and surgery if it keeps coming back. Manages crises well. Does nothing for the underlying cause.</p>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>The Functional Path</div>
+      <h3>What this plan adds on top</h3>
+      <p>Identify the actual dysbiosis pattern driving recurrence. Address the original triggers. Repair the gut lining and microbiome systematically. The two paths complement each other — this is not either/or.</p>
+    </div>
+  </div>
+
+  <div class="section-divider"><span style="font-size: 28px; letter-spacing: 0.04em; text-transform: none; font-family: 'Inter Tight', sans-serif; font-weight: 600;">What is Functional &amp; Integrative Medicine?</span></div>
+
+  <div class="panel-header" style="margin-top: 0; margin-bottom: 32px;">
+    <h2>Treating systems, <em>not symptoms.</em></h2>
+    <p class="panel-lead">Conventional medicine excels at crisis management — stabilizing, suppressing, and surgically removing. Functional medicine asks a different question entirely: why did this develop in this person, and what needs to change for it not to keep happening?</p>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <h3>The body as a connected system</h3>
+    <p>Functional medicine maps the web of interconnected root causes — gut health, immune function, nutrition, hormones, chronic infection, stress history — rather than matching a symptom to a drug. A conventional gastroenterologist sees a colon. A functional medicine practitioner sees a colon connected to a microbiome, connected to an immune system, connected to a diet pattern going back decades.</p>
+    <p>Integrative medicine overlaps with this, combining evidence-based conventional care with complementary approaches that have research behind them. Both share the same foundational premise: symptoms are downstream signals of upstream dysfunction, and suppressing the signal without fixing the source is not treatment — it's management.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom: 24px;">
+    <div class="card">
+      <h3>Conditions conventional medicine struggles with</h3>
+      <ul>
+        <li>Chronic gut conditions — IBS, IBD, SIBO, diverticular disease</li>
+        <li>Autoimmune conditions — Hashimoto's, rheumatoid arthritis, lupus</li>
+        <li>Chronic fatigue and fibromyalgia</li>
+        <li>Type 2 diabetes and metabolic syndrome</li>
+        <li>Hormonal dysregulation — thyroid, adrenal, sex hormones</li>
+        <li>Persistent symptoms with "normal" lab results</li>
+      </ul>
+      <p style="margin-top: 14px; font-size: 13.5px; color: var(--ink-mute); font-style: italic;">Conventional medicine manages most of these conditions with lifelong medication. Functional medicine addresses the conditions that created them.</p>
+    </div>
+    <div class="card">
+      <h3>What a functional workup actually looks at</h3>
+      <ul>
+        <li>Full gut microbiome analysis — the entire ecosystem, not just pathogens</li>
+        <li>Functional nutrient status — optimal levels, not just "in range"</li>
+        <li>Inflammatory markers beyond standard CRP</li>
+        <li>Detailed lifetime history — medications, infections, diet, stress</li>
+        <li>Hormone and adrenal function</li>
+        <li>Genetic variants affecting nutrient metabolism</li>
+      </ul>
+      <p style="margin-top: 14px; font-size: 13.5px; color: var(--ink-mute); font-style: italic;">A standard care appointment is 15 minutes and a handful of markers. A functional intake appointment is typically 60–90 minutes and covers ground most patients have never been asked about.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 32px;">
+    <h3>Cases that put the model on the map</h3>
+
+    <h4>Dr. Terry Wahls — Multiple Sclerosis Reversal</h4>
+    <p>A clinical professor of medicine at the University of Iowa, diagnosed with secondary progressive MS — a form considered medically irreversible. After developing a targeted nutritional protocol focused on mitochondrial health and micronutrient density, she progressed from a wheelchair to cycling. She now runs an active clinical trial at the University of Iowa testing the protocol formally. Her TEDx talk, <em>Minding Your Mitochondria</em>, has been viewed over 3 million times and remains one of the most-watched case studies for what a root-cause approach can do for a condition conventional medicine had stopped trying to reverse.</p>
+
+    <h4>Cleveland Clinic Outcomes Study — JAMA Network Open, 2019</h4>
+    <p>The first large-scale institutional validation of the functional medicine model. The study enrolled 1,595 patients seen at the Cleveland Clinic Center for Functional Medicine and tracked PROMIS Global Health scores — a standardized, validated instrument — against a matched primary care control group. At 12 months, the functional medicine group showed a 31% improvement across conditions including digestive disease, chronic fatigue, and metabolic disorders; controls showed no meaningful change. What matters beyond the numbers: this came from one of the most methodologically rigorous medical institutions in the country — not a fringe study but the mainstream establishment producing peer-reviewed evidence for a root-cause model it had formally adopted.</p>
+
+    <h4>Type 2 Diabetes Reversal — Virta Health, 2019</h4>
+    <p>Published in <em>Diabetes Therapy</em>. Dr. Sarah Hallberg led a two-year trial of a continuous ketogenic nutrition intervention delivered via remote health coaching — patients reduced carbohydrates to therapeutic levels, received real-time blood glucose monitoring, and were supported through medication reduction as markers improved. Most had been diabetic for years on multiple medications, including insulin. At two years, 60% achieved full T2D remission — defined as HbA1c under 6.5% without diabetes medication — and many eliminated insulin dependence entirely. Conventional medicine classifies T2D as a progressive, irreversible condition managed with lifelong drugs. This trial produced peer-reviewed evidence, in a meaningful sample, that it is neither.</p>
+
+    <h4>Dean Ornish — Reversal of Coronary Artery Disease Without Drugs or Surgery (The Lancet, 1990)</h4>
+    <p>The consensus through the 1980s was that arterial plaque buildup could be managed but not reversed — stents, statins, and bypass surgery were the only tools. Dr. Dean Ornish ran a randomized controlled trial at UCSF testing whether lifestyle alone could change that: whole-food very low-fat diet, moderate exercise, stress management through yoga and meditation, and weekly group support. No drugs. No procedures. At one year, 82% of the treatment group showed measurable plaque regression on quantitative arteriography — objective imaging. Controls on standard care continued to worsen. A five-year JAMA follow-up found the regression had deepened rather than rebounded, while controls kept deteriorating. Medicare subsequently approved the program as Intensive Cardiac Rehabilitation — a federal payer officially endorsing lifestyle over surgery.</p>
+
+    <h4>Recurrent Diverticulitis — Gut Restoration Without Surgery (Multiple Studies)</h4>
+    <p>A 2013 double-blind RCT (<em>Alimentary Pharmacology &amp; Therapeutics</em>, Lahner et al.) enrolled 210 symptomatic diverticular disease patients across four arms: daily <em>Lactobacillus casei</em> DG (24 billion CFU oral capsule each day), mesalazine (an intestinal anti-inflammatory taken alongside), both combined, or placebo — maintained for up to 24 months. The combination arm saw 88% of patients symptom-free at two years, versus a small fraction of the placebo group. The active treatment was simply a specific probiotic strain taken daily with an anti-inflammatory; no surgery, antibiotics, or transplant procedures involved. A 2023 integrative case report (PMC10124232) documented full resolution of acute complicated diverticulitis through 85 days of Mediterranean diet, alcohol elimination, structured daily activity, and psychosocial support — again, no surgical intervention. Both cases show the same principle: restore the gut environment through multiple simultaneous inputs, and the body can resolve what antibiotics alone cannot. Notably, remission did not require permanent dietary restriction — the old prohibitions on seeds, nuts, and raw vegetables have been debunked by more recent cohort data; long-term maintenance is a high-fiber whole-food diet, not a lifelong avoidance list.</p>
+  </div>
+
+  <div class="resource-list" style="margin-bottom: 40px;">
+    <div class="resource-item">
+      <div class="resource-name"><span>Institute for Functional Medicine</span></div>
+      <div class="resource-detail">The founding body — explains the philosophy, methodology, and how it differs from conventional care. Best starting point for understanding the model. <a href="https://www.ifm.org/functional-medicine" target="_blank" rel="noopener" class="link">ifm.org/functional-medicine</a></div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-name"><span>Cleveland Clinic — Center for Functional Medicine</span></div>
+      <div class="resource-detail">The largest institutional functional medicine center in the U.S., and the one that published the 2019 JAMA outcomes study. Telehealth available nationally. <a href="https://my.clevelandclinic.org/departments/functional-medicine" target="_blank" rel="noopener" class="link">my.clevelandclinic.org</a></div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-name"><span>Dr. Terry Wahls — terrywahls.com</span></div>
+      <div class="resource-detail">Her website explains the Wahls Protocol in detail and links to the clinical trial. Search <em>"Minding Your Mitochondria Terry Wahls"</em> on YouTube for the TEDx talk. <a href="https://www.terrywahls.com" target="_blank" rel="noopener" class="link">terrywahls.com</a></div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-name"><span>Dr. Mark Hyman</span></div>
+      <div class="resource-detail">Co-founder of the Cleveland Clinic Center for Functional Medicine. The most widely-read author in the field — his writing on gut health, metabolic disease, and chronic illness covers the foundational thinking behind this approach. <a href="https://drhyman.com" target="_blank" rel="noopener" class="link">drhyman.com</a></div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-name"><span>Dr. Dean Ornish — Ornish Lifestyle Medicine</span></div>
+      <div class="resource-detail">The program behind the Lancet and JAMA trials. Explains the research, the protocol, and how to access the Medicare-approved program. The Lifestyle Heart Trial papers are freely searchable on PubMed (PMID: 1973470 and 9863851). <a href="https://www.ornish.com" target="_blank" rel="noopener" class="link">ornish.com</a></div>
+    </div>
+  </div>
+
+  <div class="callout terracotta">
+    <div class="callout-label">How to use this</div>
+    <p>The tabs that follow are the full plan in order. <em>Diet</em> tells you what to eat through every phase of recovery. <em>Doctor Script</em> is text to show your doctor verbatim. <em>Antibiotics</em> covers what to do if they're prescribed. <em>Self-Order Tests</em> is what to order on your own. <em>Roadmap</em> is the full timeline. <em>Root Causes</em> explains what likely started this in the first place. <em>What to Expect</em> shows where each test result leads. <em>Resources</em> is everywhere to actually find help.</p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Move through the tabs in order. <em>Each one builds on the last.</em></p>
+  </div>
+</section>
+
+<!-- ============ DIET ============ -->
+<section class="panel" id="diet">
+  <div class="panel-header">
+    <div class="panel-eyebrow">Begin Today</div>
+    <h2>The diet, <em>by phase.</em></h2>
+    <p class="panel-lead">Your gut needs different things at different stages of recovery. Rushing the next phase is the most common mistake — every reintroduction goes slowly, one item at a time.</p>
+  </div>
+
+  <div class="phase-grid">
+
+    <div class="phase">
+      <div class="phase-header terracotta">
+        <h3>Days 1–2 · Liquids only</h3>
+        <span class="phase-meta">Acute Flare</span>
+      </div>
+      <div class="phase-body dual">
+        <div class="phase-section">
+          <h4>Allowed</h4>
+          <ul class="check" style="list-style: none; padding: 0;">
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Clear bone broth — most important; gut healing + electrolytes</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Water and herbal tea</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Diluted electrolytes (no sugar)</li>
+          </ul>
+        </div>
+        <div class="phase-section">
+          <h4>Avoid Entirely</h4>
+          <ul class="cross" style="list-style: none; padding: 0;">
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Psyllium husk — fiber irritates inflamed colon</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Sauerkraut, kefir, fermented foods</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Magnesium glycinate — too stimulating now</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Raw vegetables, seeds, legumes, dairy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header amber">
+        <h3>Days 3–5 · Soft, low-residue</h3>
+        <span class="phase-meta">Symptoms Settling</span>
+      </div>
+      <div class="phase-body dual">
+        <div class="phase-section">
+          <h4>Add In</h4>
+          <ul class="check" style="list-style: none; padding: 0;">
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Continue bone broth</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">White rice, plain scrambled eggs</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Cooked, peeled zucchini or carrots</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Plain chicken or white fish, small portions</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Unsweetened applesauce</li>
+          </ul>
+        </div>
+        <div class="phase-section">
+          <h4>Still Avoid</h4>
+          <ul class="cross" style="list-style: none; padding: 0;">
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Raw vegetables, skins, seeds</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Legumes</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Dairy</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Fermented foods</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <h3>Day 5–7+ · Gradual return</h3>
+        <span class="phase-meta">Only when fully symptom-free</span>
+      </div>
+      <div class="phase-body">
+        <div class="phase-section">
+          <h4>Reintroduce — One Item at a Time</h4>
+          <ul class="check" style="list-style: none; padding: 0;">
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Soft cooked vegetables</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Psyllium husk — start ½ tsp in 8oz water</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Magnesium glycinate — 300mg nightly</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">Olive oil as primary cooking fat</li>
+            <li style="padding-left: 22px; position: relative; margin-bottom: 8px;">2 tbsp refrigerated raw sauerkraut OR 2oz plain kefir daily — increase very slowly over weeks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"><span>Permanent Eliminations</span></div>
+
+  <div class="card">
+    <div class="card-label danger"><span class="dot"></span>Starting now — and ongoing</div>
+    <h3>Foods, drinks, and additives to remove from your life</h3>
+    <div class="grid-2" style="margin-top: 20px;">
+      <div>
+        <h4>Foods & Drinks</h4>
+        <ul class="cross">
+          <li>NSAIDs — ibuprofen, Advil, Aleve, naproxen <em>(use Tylenol instead)</em></li>
+          <li>Red and processed meats</li>
+          <li>Alcohol</li>
+          <li>Sugar and refined carbohydrates</li>
+          <li>Ultra-processed foods, fast food</li>
+          <li>Seed oils — canola, vegetable, soybean, corn</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hidden Additives — Read Labels</h4>
+        <ul class="cross">
+          <li>Carrageenan</li>
+          <li>Polysorbate 80</li>
+          <li>Carboxymethylcellulose (CMC)</li>
+        </ul>
+        <p style="margin-top: 14px; font-size: 13.5px; color: var(--ink-mute); font-style: italic;">These are emulsifiers found in many products marketed as "healthy" — including plant milks, ice cream alternatives, and salad dressings. They directly degrade the mucus layer protecting the colon wall.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Food first — <em>before any test, supplement, or specialist.</em> What goes in the gut today is the only variable in your full control right now.</p>
+  </div>
+</section>
+
+<!-- ============ SCRIPT ============ -->
+<section class="panel" id="script">
+  <div class="panel-header">
+    <div class="panel-eyebrow">Two Visits</div>
+    <h2>Tests to request <em>from your doctor.</em></h2>
+    <p class="panel-lead">The panel is split across two visits because several markers give misleading results during active inflammation — they need the flare resolved before they'll reflect your true baseline.</p>
+  </div>
+
+  <div class="section-divider"><span>Visit 1 — Acute Appointment (Days 1–3)</span></div>
+
+  <div class="script-card">
+    <div class="script-label">Show the doctor this</div>
+    <p>The goal here is establishing the baseline of the current infection and checking baseline nutrients that aren't distorted by acute inflammation.</p>
+  </div>
+
+  <div class="card" style="margin-bottom: 32px;">
+    <ul class="blood-panel">
+      <li class="test-row"><div class="test-row-top">CBC with differential <span class="test-hint">?</span></div><div class="test-desc">Rule out active systemic infection or acute anemia secondary to this current diverticulitis flare.</div></li>
+      <li class="test-row"><div class="test-row-top">Comprehensive metabolic panel (CMP) <span class="test-hint">?</span></div><div class="test-desc">Establish a baseline for kidney and liver function while managing this acute flare and starting potential antibiotics.</div></li>
+      <li class="test-row"><div class="test-row-top">CRP (high-sensitivity if possible) <span class="test-hint">?</span></div><div class="test-desc">Quantify the current systemic inflammatory load during this acute phase to set a strict baseline for tracking my recovery.</div></li>
+      <li class="test-row"><div class="test-row-top">Vitamin D (25-OH) <span class="test-hint">?</span></div><div class="test-desc">Assess baseline levels to ensure I have adequate immune support and inflammatory modulation as my body fights this infection.</div></li>
+      <li class="test-row"><div class="test-row-top">B12 and folate <span class="test-hint">?</span></div><div class="test-desc">Investigate potential malabsorption from my erratic bowel habits as a driver for my recent cognitive fatigue and brain fog.</div></li>
+      <li class="test-row"><div class="test-row-top">Magnesium RBC <span class="test-hint">?</span></div><div class="test-desc">Check intracellular mineral status to rule out chronic GI loss from erratic bowels that standard serum levels might mask.</div></li>
+      <li class="test-row"><div class="test-row-top">Homocysteine <span class="test-hint">?</span></div><div class="test-desc">Establish a baseline for my neurological symptoms to rule out methylation issues related to this persistent brain fog.</div></li>
+      <li class="test-row"><div class="test-row-top">HbA1c <span class="test-hint">?</span></div><div class="test-desc">Screen for baseline metabolic markers that could be impeding my immune response and systemic recovery from this infection.</div></li>
+    </ul>
+  </div>
+
+  <div class="section-divider"><span>Visit 2 — Follow-Up (4–6 Weeks Post-Flare)</span></div>
+
+  <div class="script-card">
+    <div class="script-label">Show the doctor this</div>
+    <p>The goal here is checking the markers that require acute inflammation to be totally cleared, while investigating the lingering post-flare symptoms — fatigue and bloating.</p>
+  </div>
+
+  <div class="card" style="margin-bottom: 32px;">
+    <ul class="blood-panel">
+      <li class="test-row"><div class="test-row-top">Ferritin and full iron panel <span class="test-hint">?</span></div><div class="test-desc">Rule out underlying anemia and occult GI bleeding as a cause of my ongoing fatigue, now that the acute inflammation won't artificially inflate the ferritin results.</div></li>
+      <li class="test-row"><div class="test-row-top">Zinc <span class="test-hint">?</span></div><div class="test-desc">Verify adequate nutritional cofactors are present to support ongoing mucosal healing and intestinal epithelial repair post-flare.</div></li>
+      <li class="test-row"><div class="test-row-top">Fasting insulin <span class="test-hint">?</span></div><div class="test-desc">Assess metabolic markers to see if insulin resistance is contributing to ongoing fatigue, now that the acute physiological stress has subsided.</div></li>
+      <li class="test-row"><div class="test-row-top">Repeat CRP <span class="test-hint">?</span></div><div class="test-desc">Verify that the systemic inflammatory load from the recent diverticulitis flare is successfully resolving back to normal baseline levels.</div></li>
+      <li class="test-row"><div class="test-row-top">SIBO breath test (hydrogen and methane) <span class="test-hint">?</span></div><div class="test-desc">Rule out secondary bacterial overgrowth caused by post-flare altered gut motility as the root cause of this persistent, severe bloating.</div></li>
+    </ul>
+  </div>
+
+  <div class="callout terracotta">
+    <div class="callout-label">If the doctor pushes back</div>
+    <p>Some PCPs will decline parts of this — most often the SIBO test. If that happens, ask whether they'd refer to a gastroenterologist or write a referral for a functional medicine practitioner. <em>Don't argue.</em> The Visit 1 panel alone is worth doing today — anything refused can be picked up through a functional medicine practitioner later.</p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Frame this as collaboration, <em>not correction.</em> Doctors respond to patients who came prepared. They push back against patients who came ready to argue.</p>
+  </div>
+</section>
+
+<!-- ============ ANTIBIOTICS ============ -->
+<section class="panel" id="antibiotics">
+  <div class="panel-header">
+    <div class="panel-eyebrow">If Prescribed</div>
+    <h2>About antibiotics — <em>and what to do with them.</em></h2>
+    <p class="panel-lead">Antibiotics during a flare are often the right call. The work that matters most happens in the weeks afterward — repairing what they take with them.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label info"><span class="dot"></span>When they're necessary</div>
+      <h3>The standard of care</h3>
+      <p>For complicated diverticulitis (any signs of infection, fever, abscess) — antibiotics are not optional. The two most common regimens prescribed are <strong>Ciprofloxacin + Metronidazole (Flagyl)</strong> for 7–10 days, or <strong>Augmentin</strong> as a single agent.</p>
+      <p style="margin-top: 14px;">Recent research suggests that for <em>uncomplicated</em> diverticulitis in otherwise healthy patients, antibiotics may not always be needed — but this is the doctor's judgment call, not yours, and not based on a yesterday flare without a full workup.</p>
+    </div>
+    <div class="card">
+      <div class="card-label danger"><span class="dot"></span>The trade-off they make</div>
+      <h3>What they cost the microbiome</h3>
+      <p>Antibiotics don't distinguish between pathogens and beneficial species. A single 7-day course can reduce gut microbial diversity for <strong>1 to 2 years</strong>, with some species never returning to baseline without targeted reseeding.</p>
+      <p style="margin-top: 14px;">This is the price worth paying to clear an active infection — but ignoring the recovery work afterward is what turns one flare into a recurring pattern.</p>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>While Taking Antibiotics</span></div>
+
+  <div class="card">
+    <div class="card-label warning"><span class="dot"></span>During the course</div>
+    <h3>What to do alongside the prescription</h3>
+    <ul class="check">
+      <li><strong>Saccharomyces boulardii</strong> — the only probiotic worth taking <em>during</em> antibiotics. It's a beneficial yeast, antibiotic-resistant, and prevents antibiotic-associated diarrhea and C. difficile risk. Standard dose: 250–500mg twice daily. Continue for 2 weeks after finishing the course.</li>
+      <li><strong>Take the antibiotic exactly as prescribed</strong> — finish the entire course even if you feel better. Stopping early breeds resistance and increases recurrence risk.</li>
+      <li><strong>Hydrate aggressively</strong> — antibiotics stress the kidneys; minimum 80oz filtered water daily.</li>
+      <li><strong>Skip the rest of the probiotic protocol</strong> — multi-strain probiotics, kefir, and fermented foods get destroyed by the antibiotic anyway. Wait until after.</li>
+      <li><strong>No alcohol</strong> — especially with Metronidazole (Flagyl), which causes severe reactions. With others, it just compounds gut damage.</li>
+    </ul>
+  </div>
+
+  <div class="section-divider"><span>After the Course</span></div>
+
+  <div class="card">
+    <div class="card-label"><span class="dot"></span>The reseeding window</div>
+    <h3>The protocol that determines whether this flare becomes a pattern</h3>
+    <p style="margin-bottom: 18px;">The two weeks following antibiotics is when the microbiome is most malleable. What gets introduced now sets the trajectory for months ahead. The order matters.</p>
+
+    <h4>Week 1 post-antibiotics</h4>
+    <ul class="check">
+      <li>Continue Saccharomyces boulardii for one more week</li>
+      <li>Begin a high-quality multi-strain probiotic — look for one containing <em>Lactobacillus rhamnosus GG</em>, <em>Bifidobacterium longum</em>, and <em>L. plantarum</em> at minimum</li>
+      <li>Bone broth daily — collagen, glutamine, glycine for gut lining repair</li>
+      <li>L-glutamine 5g daily on empty stomach — gut wall fuel</li>
+    </ul>
+
+    <h4>Week 2 post-antibiotics</h4>
+    <ul class="check">
+      <li>Start fermented foods — 1–2 tbsp refrigerated raw sauerkraut OR 2oz plain kefir, daily</li>
+      <li>Increase prebiotic foods slowly — cooked onion, garlic, leek, asparagus, slightly green banana, cooled rice</li>
+      <li>Diverse plants — work toward 30+ different species per week as tolerated</li>
+      <li><strong>Now collect the GI-MAP sample</strong> — 2 weeks post-antibiotics is the earliest the picture isn't distorted by the course</li>
+    </ul>
+  </div>
+
+  <div class="callout terracotta">
+    <div class="callout-label">What not to do</div>
+    <p>Don't refuse a course your doctor said is needed because of microbiome concerns — an unchecked diverticular infection can perforate, which is far worse than any dysbiosis. Don't try to "tough it out" with herbal antimicrobials during an active flare with infection — herbs are for between-flare protocols, not acute infection management. <em>Take the prescription, then do the recovery work.</em></p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Antibiotics during a flare are not the enemy. <em>Skipping the recovery work afterward is.</em></p>
+  </div>
+</section>
+
+<!-- ============ TESTS ============ -->
+<section class="panel" id="tests">
+  <div class="panel-header">
+    <div class="panel-eyebrow">Order Yourself</div>
+    <h2>Tests no doctor <em>needs to be involved in.</em></h2>
+    <p class="panel-lead">Order now, but wait to collect samples until the flare has fully resolved. Results take 2–3 weeks to return — perfect timing to align with full recovery and the appointment that follows.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Why these aren't on the doctor's list</div>
+    <p>The GI-MAP is a DNA-based stool analysis identifying specific bacterial imbalances, pathogens, parasites, yeast overgrowth, leaky gut markers, <em>and gut inflammation</em> — all in one report. Conventional doctors generally don't order it because it's a specialty functional medicine lab and not covered by insurance. It also makes a standalone fecal calprotectin test redundant — calprotectin is included inside the GI-MAP. Omega-3 Index and Vitamin D are simply faster and cheaper to self-order than to wait through a clinician's referral chain.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Test</th>
+          <th style="width: 28%;">Where to Order</th>
+          <th style="width: 16%;">Cost</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Test"><strong>GI-MAP</strong><br><span style="font-size: 13px; color: var(--ink-mute);">Comprehensive gut analysis</span></td>
+          <td data-label="Where to Order"><a href="https://www.rupahealth.com" target="_blank" rel="noopener" class="link">rupahealth.com</a><br><a href="https://www.diagnosticsolutionslab.com" target="_blank" rel="noopener" class="link">diagnosticsolutionslab.com</a></td>
+          <td data-label="Cost" class="cost">~$350</td>
+          <td data-label="Notes">The single most valuable test in this entire plan. Bacterial imbalances, pathogens, yeast, leaky gut, calprotectin — all in one.</td>
+        </tr>
+        <tr>
+          <td data-label="Test"><strong>Omega-3 Index</strong><br><span style="font-size: 13px; color: var(--ink-mute);">Blood spot test</span></td>
+          <td data-label="Where to Order"><a href="https://omegaquant.com" target="_blank" rel="noopener" class="link">omegaquant.com</a></td>
+          <td data-label="Cost" class="cost">~$65</td>
+          <td data-label="Notes">Measures EPA + DHA in red blood cells. Low index = pro-inflammatory baseline.</td>
+        </tr>
+        <tr>
+          <td data-label="Test"><strong>Vitamin D</strong><br><span style="font-size: 13px; color: var(--ink-mute);">Backup if doctor declines</span></td>
+          <td data-label="Where to Order"><a href="https://www.ultalabtests.com" target="_blank" rel="noopener" class="link">ultalabtests.com</a><br><a href="https://www.everlywell.com" target="_blank" rel="noopener" class="link">everlywell.com</a></td>
+          <td data-label="Cost" class="cost">~$35</td>
+          <td data-label="Notes">Only if the doctor wouldn't order it. Target range: 60–80 ng/mL.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-label">Sample collection timing matters</div>
+    <p>Collect the GI-MAP sample only after the flare has fully resolved. If antibiotics were prescribed, wait at least <em>two weeks after finishing the course</em> before collecting — sampling earlier produces a distorted picture skewed by the antibiotic disruption rather than the true underlying state of the microbiome.</p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Two tests, four hundred dollars. <em>The clearest picture you'll ever have</em> of what's actually happening inside the gut.</p>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="panel" id="roadmap">
+  <div class="panel-header">
+    <div class="panel-eyebrow">The Sequence</div>
+    <h2>The full timeline, <em>start to finish.</em></h2>
+    <p class="panel-lead">Two months from the flare to the first real protocol with a functional medicine practitioner. Nothing rushed, nothing skipped.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-when">Days 1–2 · Now</div>
+      <div class="timeline-content">
+        <h4>Stabilize the flare</h4>
+        <ul>
+          <li>Liquids only — bone broth, water, herbal tea</li>
+          <li>Rest, monitor for ER symptoms</li>
+          <li>Stop NSAIDs, red meat, alcohol, seed oils — permanently</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-when">Days 2–3</div>
+      <div class="timeline-content">
+        <h4>The doctor visit</h4>
+        <ul>
+          <li>See doctor within 48 hours — show them the script</li>
+          <li>Treat the flare + request SIBO breath test + comprehensive blood panel</li>
+          <li>Take antibiotics if prescribed</li>
+          <li>Order GI-MAP and Omega-3 Index</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-when">Days 3–7</div>
+      <div class="timeline-content">
+        <h4>Soft food phase</h4>
+        <ul>
+          <li>Soft, low-residue foods only</li>
+          <li>Continue bone broth</li>
+          <li>Rest and hydrate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-when">Week 2+</div>
+      <div class="timeline-content">
+        <h4>Fully symptom-free reintroduction</h4>
+        <ul>
+          <li>Slowly reintroduce psyllium, magnesium, olive oil</li>
+          <li>Begin kefir or sauerkraut — small amounts, increase slowly</li>
+          <li>Collect GI-MAP sample (wait 2 weeks post-antibiotics if prescribed)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-when">Month 1–2</div>
+      <div class="timeline-content">
+        <h4>The real protocol begins</h4>
+        <ul>
+          <li>All results back — book functional medicine MD or integrative GI</li>
+          <li>Bring every test result to one consolidated appointment</li>
+          <li>This is the visit that builds the targeted, root-cause protocol</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">A practical note on timing</div>
+    <p>Functional medicine practitioners often book out <em>4–8 weeks ahead.</em> Get on a waitlist as soon as the doctor visit in Week 1 is done, even before any results return. The Resources tab lists where to find one — work through it from most specialized down.</p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Sixty days from this flare <em>to the appointment that actually changes things.</em> The slowness is the protocol — not a bug in it.</p>
+  </div>
+</section>
+
+<!-- ============ ROOT CAUSES ============ -->
+<section class="panel" id="causes">
+  <div class="panel-header">
+    <div class="panel-eyebrow">The Underlying Story</div>
+    <h2>Likely root causes — and <em>what really started it.</em></h2>
+    <p class="panel-lead">Diverticulitis doesn't appear from nowhere. It's the visible end of a long process — usually some combination of these underlying patterns. Tap each to see what likely set it in motion.</p>
+  </div>
+
+  <div class="root-cause" data-rc="1">
+    <div class="root-cause-header">
+      <span class="root-cause-num">i</span>
+      <div class="root-cause-title">
+        <h3>Butyrate-Producer Depletion</h3>
+        <p class="tagline">The colon wall is starving — the bacteria that fuel its repair are missing</p>
+        <span class="prevalence-badge">~60–75% of diverticulitis patients</span>
+      </div>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="root-cause-body">
+      <div class="root-cause-body-inner">
+        <div class="rc-section">
+          <span class="label">What's actually happening</span>
+          <p>Beneficial bacteria like <em>Faecalibacterium prausnitzii</em> and <em>Roseburia</em> produce butyrate — the primary fuel for the cells lining the colon. When these species are depleted, the mucosal lining thins and becomes structurally vulnerable to the pressure that creates and inflames diverticula.</p>
+        </div>
+        <div class="rc-section">
+          <span class="label">What likely started it</span>
+          <div class="rc-triggers">
+            <span class="trigger-tag">Lifetime low-fiber diet</span>
+            <span class="trigger-tag">Past antibiotic use</span>
+            <span class="trigger-tag">Highly processed food</span>
+            <span class="trigger-tag">Glyphosate exposure</span>
+          </div>
+        </div>
+        <div class="rc-section">
+          <span class="label">How it shows up on tests</span>
+          <p>GI-MAP shows low or absent <em>F. prausnitzii</em> and <em>Roseburia</em>. Calprotectin elevated. Often paired with low short-chain fatty acid output.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="root-cause" data-rc="2">
+    <div class="root-cause-header">
+      <span class="root-cause-num">ii</span>
+      <div class="root-cause-title">
+        <h3>Akkermansia Depletion</h3>
+        <p class="tagline">The gut's structural defender is missing — the mucus layer thins</p>
+        <span class="prevalence-badge">~50–65% of diverticulitis patients</span>
+      </div>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="root-cause-body">
+      <div class="root-cause-body-inner">
+        <div class="rc-section">
+          <span class="label">What's actually happening</span>
+          <p><em>Akkermansia muciniphila</em> literally lives in and maintains the mucus layer protecting the colon wall. Without it, that layer thins, microbes touch tissue they shouldn't, and the colon becomes more vulnerable to both pressure-driven pouching and inflammatory triggers.</p>
+        </div>
+        <div class="rc-section">
+          <span class="label">What likely started it</span>
+          <div class="rc-triggers">
+            <span class="trigger-tag">Emulsifiers (polysorbate 80, carrageenan)</span>
+            <span class="trigger-tag">Low polyphenol intake</span>
+            <span class="trigger-tag">Constant snacking — no fasting windows</span>
+            <span class="trigger-tag">Western diet pattern</span>
+          </div>
+        </div>
+        <div class="rc-section">
+          <span class="label">How it shows up on tests</span>
+          <p>GI-MAP shows low or absent <em>Akkermansia muciniphila</em>. Often correlates with elevated zonulin (leaky gut marker).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="root-cause" data-rc="3">
+    <div class="root-cause-header">
+      <span class="root-cause-num">iii</span>
+      <div class="root-cause-title">
+        <h3>SIBO — Small Intestinal Bacterial Overgrowth</h3>
+        <p class="tagline">Bacteria fermenting in the wrong place — gas and pressure mechanically damaging</p>
+        <span class="prevalence-badge">~35–55% of diverticulitis patients</span>
+      </div>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="root-cause-body">
+      <div class="root-cause-body-inner">
+        <div class="rc-section">
+          <span class="label">What's actually happening</span>
+          <p>Bacteria that belong in the colon end up overgrowing in the small intestine, fermenting carbohydrates and producing hydrogen and/or methane gas. This creates internal pressure that's mechanically damaging to existing diverticula. Methane-dominant SIBO also causes constipation, compounding the pressure problem.</p>
+        </div>
+        <div class="rc-section">
+          <span class="label">What likely started it</span>
+          <div class="rc-triggers">
+            <span class="trigger-tag">Past food poisoning</span>
+            <span class="trigger-tag">PPI / acid blocker use</span>
+            <span class="trigger-tag">Slow gut motility</span>
+            <span class="trigger-tag">Chronic stress disrupting MMC</span>
+            <span class="trigger-tag">Frequent snacking</span>
+          </div>
+        </div>
+        <div class="rc-section">
+          <span class="label">How it shows up on tests</span>
+          <p>SIBO breath test (hydrogen + methane) — this is the only definitive test. GI-MAP will <em>not</em> catch SIBO directly because it samples the colon, not the small intestine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="root-cause" data-rc="4">
+    <div class="root-cause-header">
+      <span class="root-cause-num">iv</span>
+      <div class="root-cause-title">
+        <h3>Pathogenic Overgrowth</h3>
+        <p class="tagline">Fusobacterium, Proteobacteria, E. coli — opportunists exploiting the imbalance</p>
+        <span class="prevalence-badge">~55–70% of diverticulitis patients</span>
+      </div>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="root-cause-body">
+      <div class="root-cause-body-inner">
+        <div class="rc-section">
+          <span class="label">What's actually happening</span>
+          <p>When protective bacteria are depleted, opportunistic gram-negative species (<em>Fusobacterium</em>, certain <em>E. coli</em> strains, <em>Enterococcus</em>) bloom in the empty ecological niche. They produce LPS endotoxin and reactive oxygen species that drive both local inflammation in diverticula and systemic low-grade inflammation.</p>
+        </div>
+        <div class="rc-section">
+          <span class="label">What likely started it</span>
+          <div class="rc-triggers">
+            <span class="trigger-tag">Antibiotic-induced diversity loss</span>
+            <span class="trigger-tag">High refined-sugar diet</span>
+            <span class="trigger-tag">Chlorinated tap water</span>
+            <span class="trigger-tag">Constipation / slow transit</span>
+          </div>
+        </div>
+        <div class="rc-section">
+          <span class="label">How it shows up on tests</span>
+          <p>GI-MAP flags elevated pathogens and opportunists directly with quantitative DNA counts. Calprotectin typically elevated alongside.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="root-cause" data-rc="5">
+    <div class="root-cause-header">
+      <span class="root-cause-num">v</span>
+      <div class="root-cause-title">
+        <h3>Loss of Microbial Diversity</h3>
+        <p class="tagline">A fragile, narrow microbiome unable to defend against blooms</p>
+        <span class="prevalence-badge">~70–85% of diverticulitis patients</span>
+      </div>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="root-cause-body">
+      <div class="root-cause-body-inner">
+        <div class="rc-section">
+          <span class="label">What's actually happening</span>
+          <p>Microbial diversity is itself protective — a diverse microbiome has functional redundancy and resilience. A narrow microbiome is fragile, prone to opportunistic blooms, and lacks backup pathways for butyrate production, immune training, and barrier maintenance.</p>
+        </div>
+        <div class="rc-section">
+          <span class="label">What likely started it</span>
+          <div class="rc-triggers">
+            <span class="trigger-tag">Repeated antibiotics — even one course</span>
+            <span class="trigger-tag">Narrow plant variety in diet</span>
+            <span class="trigger-tag">Chronic stress</span>
+            <span class="trigger-tag">PPI use</span>
+            <span class="trigger-tag">Sterile environments</span>
+            <span class="trigger-tag">Glyphosate residues</span>
+          </div>
+        </div>
+        <div class="rc-section">
+          <span class="label">How it shows up on tests</span>
+          <p>GI-MAP shows low overall species count and reduced abundance across multiple beneficial categories. The single best long-term predictor of recovery is rebuilding diversity through 30+ different plants weekly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>How These Combine</span></div>
+
+  <p style="font-size: 14.5px; color: var(--ink-soft); margin-bottom: 28px; max-width: 700px; line-height: 1.65;">The five root causes above rarely appear in isolation. In practice they cluster into a few recognizable patterns — each with a different origin story, a different test profile, and a different recovery path. Most people fit one primarily, though overlap is common.</p>
+
+  <div class="pattern-card">
+    <div class="pattern-card-header">
+      <span class="pattern-name">The Depleted Soil</span>
+      <span class="frequency-tier most-common">Most common</span>
+    </div>
+    <p class="pattern-desc">The gut's protective bacteria have been worn away — either gradually through years of diet, or knocked out quickly after antibiotics or food poisoning. Both paths arrive at the same place: the bacteria that fuel and defend the colon wall are depleted, and the space they left has been partially filled by species that don't belong there. The cause is depletion first; the overgrowth follows the vacuum.</p>
+    <span class="pattern-section-label">Root causes involved</span>
+    <div class="pattern-causes">
+      <span class="trigger-tag">Butyrate-Producer Depletion</span>
+      <span class="trigger-tag">Loss of Microbial Diversity</span>
+      <span class="trigger-tag">Pathogenic Overgrowth</span>
+    </div>
+    <span class="pattern-section-label">Common history signals</span>
+    <p class="pattern-history">Years of low-fiber or processed food · emulsifiers in daily food (check labels) · one or more antibiotic courses · food poisoning or traveler's diarrhea that never fully resolved</p>
+  </div>
+
+  <div class="pattern-card amber-border">
+    <div class="pattern-card-header">
+      <span class="pattern-name">The Slow Drain</span>
+      <span class="frequency-tier common">Somewhat common</span>
+    </div>
+    <p class="pattern-desc">The problem here isn't only which bacteria are present — it's that things aren't moving fast enough to keep them in the right place. When gut transit slows, bacteria that belong in the colon can back up into the small intestine and ferment food there. The gas they produce creates internal pressure that mechanically stresses diverticula. The gut wall fails not just because of what's growing, but because the plumbing slows down first.</p>
+    <span class="pattern-section-label">Root causes involved</span>
+    <div class="pattern-causes">
+      <span class="trigger-tag">SIBO — Small Intestinal Bacterial Overgrowth</span>
+    </div>
+    <span class="pattern-section-label">Common history signals</span>
+    <p class="pattern-history">Chronic constipation or sluggish digestion · significant bloating after meals · long-term PPI or acid blocker use · chronic stress · a food poisoning event that permanently seemed to change gut function</p>
+  </div>
+
+  <div class="pattern-card terracotta-border">
+    <div class="pattern-card-header">
+      <span class="pattern-name">Unhealthy Microbes in Soil</span>
+      <span class="frequency-tier common">Somewhat common</span>
+    </div>
+    <p class="pattern-desc">The flares stop but the microbial environment doesn't normalize. Between episodes, the wrong microbes remain active at low levels — keeping the gut wall in a state of chronic low-grade damage that fecal calprotectin testing can confirm even during apparent remission. Like a grow medium with compromised microbial life, conditions look stable on the surface but the living ecosystem underneath isn't doing its job. Many people in this pattern develop IBS-like symptoms after their first episode. Research shows diverticulitis patients are nearly 5x more likely to later be diagnosed with IBS.</p>
+    <span class="pattern-section-label">Root causes involved</span>
+    <div class="pattern-causes">
+      <span class="trigger-tag">Chronic Mucosal Inflammation</span>
+      <span class="trigger-tag">Akkermansia Depletion</span>
+      <span class="trigger-tag">Butyrate-Producer Depletion</span>
+    </div>
+    <span class="pattern-section-label">Common history signals</span>
+    <p class="pattern-history">Ongoing abdominal discomfort between flares · IBS diagnosed after diverticulitis · gut that "never went back to normal" · new sensitivities to foods that were never a problem before</p>
+  </div>
+
+  <div class="pattern-card crimson-border">
+    <div class="pattern-card-header">
+      <span class="pattern-name">The Bare Earth</span>
+      <span class="frequency-tier severe">Uncommon</span>
+    </div>
+    <p class="pattern-desc">All three patterns above, layered and compounded. The protective bacteria are functionally absent, harmful species dominate, and a 2025 tissue-level study found the microbiome in complicated diverticulitis so thoroughly displaced it was producing no functional metabolic activity at all — silent where it should be active. Usually the result of multiple antibiotic courses stacked on an already compromised baseline. FMT (fecal microbiota transplant) has shown the most promise at this level, as individual interventions alone don't address a full ecosystem collapse — a case study documented complete resolution of 13-year recurrent diverticulitis after a single FMT.</p>
+    <span class="pattern-section-label">Root causes involved</span>
+    <div class="pattern-causes">
+      <span class="trigger-tag">All five root causes simultaneously</span>
+      <span class="trigger-tag">Sulfur-Reducing Bacteria Dominance</span>
+    </div>
+    <span class="pattern-section-label">Common history signals</span>
+    <p class="pattern-history">Multiple flares each requiring antibiotics · possible C. difficile infection alongside diverticulitis · one or more hospitalizations · prior surgical history · every treatment works temporarily but flares return</p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Most people fit one pattern primarily. <em>The tests reveal which one — and the combination shapes the protocol.</em></p>
+  </div>
+</section>
+
+<!-- ============ EXPECT ============ -->
+<section class="panel" id="expect">
+  <div class="panel-header">
+    <div class="panel-eyebrow">After Results</div>
+    <h2>What to expect, <em>by what you find.</em></h2>
+    <p class="panel-lead">Everything below is shaped by the practitioner who reviews the results — this is just an honest preview of where each finding tends to lead. The pattern of findings, not any single one, is what shapes the actual protocol.</p>
+  </div>
+
+  <div class="expect-row">
+    <div class="expect-col">
+      <span class="label">If the result is</span>
+      <h4>Positive SIBO</h4>
+    </div>
+    <div class="expect-col">
+      <span class="label">What it likely means</span>
+      <p>Gas pressure mechanically triggering flares</p>
+    </div>
+    <div class="expect-col">
+      <span class="label">General direction</span>
+      <p>SIBO must be cleared first before any probiotic or fermented food protocol — sequence matters here. Adding probiotics on top of unaddressed SIBO worsens symptoms.</p>
+    </div>
+  </div>
+
+  <div class="expect-row">
+    <div class="expect-col">
+      <span class="label">If the result is</span>
+      <h4>GI-MAP shows dysbiosis or pathogens</h4>
+    </div>
+    <div class="expect-col">
+      <span class="label">What it likely means</span>
+      <p>Specific harmful overgrowths or missing protective bacteria identified</p>
+    </div>
+    <div class="expect-col">
+      <span class="label">General direction</span>
+      <p>Phased antimicrobial protocol followed by targeted reseeding — exact strains and herbs chosen based on what the test actually found, not a generic protocol.</p>
+    </div>
+  </div>
+
+  <div class="expect-row">
+    <div class="expect-col">
+      <span class="label">If the result is</span>
+      <h4>GI-MAP shows elevated calprotectin</h4>
+    </div>
+    <div class="expect-col">
+      <span class="label">What it likely means</span>
+      <p>Gut wall chronically inflamed even between flares</p>
+    </div>
+    <div class="expect-col">
+      <span class="label">General direction</span>
+      <p>Targeted anti-inflammatory gut protocol well beyond standard "eat more fiber" advice — typically including butyrate, omega-3s, curcumin, and gut-lining repair compounds.</p>
+    </div>
+  </div>
+
+  <div class="expect-row">
+    <div class="expect-col">
+      <span class="label">If the result is</span>
+      <h4>Multiple blood panel deficiencies</h4>
+    </div>
+    <div class="expect-col">
+      <span class="label">What it likely means</span>
+      <p>Body lacks raw materials for gut repair; likely malabsorption</p>
+    </div>
+    <div class="expect-col">
+      <span class="label">General direction</span>
+      <p>Nutrient repletion plus addressing the underlying gut absorption issue driving the deficiencies in the first place — not just supplementing each one in isolation.</p>
+    </div>
+  </div>
+
+  <div class="expect-row">
+    <div class="expect-col">
+      <span class="label">If the result is</span>
+      <h4>Everything comes back normal</h4>
+    </div>
+    <div class="expect-col">
+      <span class="label">What it likely means</span>
+      <p>Standard medicine has hit its ceiling — pattern will continue</p>
+    </div>
+    <div class="expect-col">
+      <span class="label">General direction</span>
+      <p>The GI-MAP almost always reveals what standard labs miss entirely. This is one of the most common presentations a functional medicine practitioner sees — and exactly the gap they're trained to fill.</p>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>If You Reach Full Remission</span></div>
+
+  <div class="card" style="margin-bottom: 32px;">
+    <h3>Getting foods back — and what to pair them with</h3>
+    <p style="margin-bottom: 20px;">Full remission through the functional medicine path means the gut environment has been genuinely restored — the right bacteria are back, the gut lining is repaired, and the system is stable. At that point, some foods that needed to come out during recovery can come back in. The key is pairing them with things that offset their effect on the gut bacteria, so you're not quietly undoing the progress every time you eat them.</p>
+
+    <h4>Red Meat</h4>
+    <p>The main issue with red meat is that it shifts gut bacteria away from the ones that protect your colon wall. You can offset this by eating <strong>resistant starch in the same meal</strong> — cooked and cooled potatoes, lentils, chickpeas, or green bananas. These feed exactly the bacteria that red meat suppresses, so the two effectively cancel each other out to a meaningful degree. Adding <strong>cruciferous vegetables</strong> like broccoli or Brussels sprouts helps break down the harmful compounds that form when meat is cooked at high heat. Berries, green tea, or dark chocolate around the same time also help keep the beneficial bacteria competitive. How you cook it matters too — slow-cooked or braised generates far fewer problematic compounds than grilled or charred.</p>
+
+    <h4>Sugar and Refined Carbs</h4>
+    <p>Sugar's gut problem is that it feeds the wrong bacteria. The fix is simple: <strong>don't eat it alone</strong>. Soluble fiber slows how fast sugar gets absorbed and gives the good bacteria something to eat at the same time — oats, psyllium husk, legumes, or just eating fruit whole instead of drinking the juice. A tablespoon of <strong>apple cider vinegar</strong> before a meal with sugar in it measurably blunts the blood sugar spike. <strong>Fermented foods</strong> alongside — kefir, kimchi, sauerkraut — help protect the beneficial bacteria that sugar would otherwise crowd out. White bread, pasta, and white rice work the same way as sugar; the same pairings apply. Cinnamon on sweet foods has a mild additional dampening effect on blood sugar.</p>
+
+    <h4>Dairy</h4>
+    <p>Conventional dairy can be inflammatory for some people with a history of gut problems. The swap here isn't about pairing — it's about form. <strong>Fermented dairy</strong> (kefir, full-fat yogurt with live cultures) doesn't carry the same concern and is actually a net positive for the microbiome. If you want regular dairy back, pairing it with a probiotic-rich food at the same meal is the straightforward offset.</p>
+
+    <h4>The General Idea</h4>
+    <p>The gut in full remission is resilient, not fragile. The goal isn't permanent avoidance of everything that ever caused a problem — it's making sure you're not repeatedly tipping the balance the wrong way without anything to tip it back. Think of the pairing foods and supplements as ballast: they keep the ecosystem stable while you're eating things that would otherwise slowly shift it in the wrong direction.</p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>Most people treat the flare and move on. <em>The ones who stop recurring are the ones who used it as a reason to look deeper.</em></p>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="panel" id="resources">
+  <div class="panel-header">
+    <div class="panel-eyebrow">Where to Look</div>
+    <h2>Resources, <em>by category.</em></h2>
+    <p class="panel-lead">Everything referenced throughout this guide — organized into the four kinds of resources actually useful to someone working through this plan.</p>
+  </div>
+
+  <!-- 1. SELF-ORDERED TESTS -->
+  <div class="resource-group">
+    <h3 class="resource-group-title">Self-Ordered Tests</h3>
+    <p class="resource-group-desc">Where to order labs without needing a clinician's referral.</p>
+    <div class="resource-list">
+      <div class="resource-item">
+        <div class="resource-name"><span>Rupa Health</span></div>
+        <div class="resource-detail">
+          The aggregator that brings specialty functional medicine tests (including the GI-MAP) to consumers without first needing to find a practitioner. <a href="https://www.rupahealth.com" target="_blank" rel="noopener" class="link">rupahealth.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Diagnostic Solutions Lab</span></div>
+        <div class="resource-detail">
+          The lab that actually runs the GI-MAP. <a href="https://www.diagnosticsolutionslab.com" target="_blank" rel="noopener" class="link">diagnosticsolutionslab.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Genova Diagnostics</span></div>
+        <div class="resource-detail">
+          Alternative comprehensive stool testing (GI Effects). Slightly different methodology from GI-MAP. <a href="https://www.gdx.net" target="_blank" rel="noopener" class="link">gdx.net</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>OmegaQuant</span></div>
+        <div class="resource-detail">
+          The gold standard for Omega-3 Index testing. Simple home blood spot kit. <a href="https://omegaquant.com" target="_blank" rel="noopener" class="link">omegaquant.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Ulta Lab Tests</span></div>
+        <div class="resource-detail">
+          Self-order standard blood panels (Vitamin D, B12, iron, etc.) without a doctor's order. Uses Quest Diagnostics labs. <a href="https://www.ultalabtests.com" target="_blank" rel="noopener" class="link">ultalabtests.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Walk-In Lab</span></div>
+        <div class="resource-detail">
+          Similar to Ulta Lab Tests — self-order panels through LabCorp. <a href="https://www.walkinlab.com" target="_blank" rel="noopener" class="link">walkinlab.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Everly Well</span></div>
+        <div class="resource-detail">
+          At-home test kits for nutrient panels, food sensitivities, and more. Convenience-focused, slightly higher cost than Ulta. <a href="https://www.everlywell.com" target="_blank" rel="noopener" class="link">everlywell.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. FINDING CREDIBLE PRACTITIONERS -->
+  <div class="resource-group">
+    <h3 class="resource-group-title">Finding Credible Practitioners</h3>
+    <p class="resource-group-desc">From most specialized down to most general. Start at the top — work down only as needed.</p>
+    <div class="resource-list">
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>IFM</span>
+          <span class="resource-tier specialized">Most Specialized</span>
+        </div>
+        <div class="resource-detail">
+          Institute for Functional Medicine — the original certifying body. Every IFM-certified practitioner has completed extensive functional medicine training. <a href="https://www.ifm.org/find-a-practitioner" target="_blank" rel="noopener" class="link">ifm.org/find-a-practitioner</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>Cleveland Clinic Center for Functional Medicine</span>
+          <span class="resource-tier specialized">Specialized</span>
+        </div>
+        <div class="resource-detail">
+          The flagship institutional functional medicine center, founded by Dr. Mark Hyman. Telehealth available nationally. <a href="https://my.clevelandclinic.org/departments/functional-medicine" target="_blank" rel="noopener" class="link">my.clevelandclinic.org</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>A4M</span>
+          <span class="resource-tier specialized">Specialized</span>
+        </div>
+        <div class="resource-detail">
+          American Academy of Anti-Aging Medicine — directory of practitioners trained in functional, integrative, and longevity medicine. <a href="https://www.a4m.com/directory.html" target="_blank" rel="noopener" class="link">a4m.com/directory</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>AANP</span>
+          <span class="resource-tier specialized">Specialized</span>
+        </div>
+        <div class="resource-detail">
+          American Association of Naturopathic Physicians. Licensed NDs in regulated states have full medical training plus naturopathic specialization. <a href="https://naturopathic.org" target="_blank" rel="noopener" class="link">naturopathic.org</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>SIBO Info</span>
+          <span class="resource-tier specialized">SIBO-Specialized</span>
+        </div>
+        <div class="resource-detail">
+          Dr. Allison Siebecker's directory of SIBO-trained practitioners — useful if SIBO breath testing comes back positive. <a href="https://www.siboinfo.com/practitioners.html" target="_blank" rel="noopener" class="link">siboinfo.com/practitioners</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>Parsley Health</span>
+          <span class="resource-tier">Telehealth</span>
+        </div>
+        <div class="resource-detail">
+          Subscription-based functional medicine telehealth. Higher cost but accessible from anywhere — useful if no local options exist. <a href="https://www.parsleyhealth.com" target="_blank" rel="noopener" class="link">parsleyhealth.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>ZocDoc</span>
+          <span class="resource-tier general">General</span>
+        </div>
+        <div class="resource-detail">
+          Filter for "integrative medicine" or "functional medicine" plus your insurance. Some IFM-certified providers list here. <a href="https://www.zocdoc.com" target="_blank" rel="noopener" class="link">zocdoc.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>Healthgrades</span>
+          <span class="resource-tier general">General</span>
+        </div>
+        <div class="resource-detail">
+          Search "functional medicine" or "integrative gastroenterologist" by city. Read patient reviews — the pattern matters more than any single review. <a href="https://www.healthgrades.com" target="_blank" rel="noopener" class="link">healthgrades.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>Yelp</span>
+          <span class="resource-tier general">General</span>
+        </div>
+        <div class="resource-detail">
+          Search "functional medicine" + your city. Read with skepticism but useful for surfacing local practitioners. <a href="https://www.yelp.com" target="_blank" rel="noopener" class="link">yelp.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">
+          <span>Google Maps</span>
+          <span class="resource-tier general">Last Resort</span>
+        </div>
+        <div class="resource-detail">
+          Search "functional medicine near me" or "integrative gastroenterologist near me." Always cross-reference any practitioner found here against the IFM directory before booking.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FUNCTIONAL MEDICINE INFO -->
+  <div class="resource-group">
+    <h3 class="resource-group-title">Functional Medicine Info</h3>
+    <p class="resource-group-desc">Sources for understanding the philosophy and approach behind this kind of medicine.</p>
+    <div class="resource-list">
+      <div class="resource-item">
+        <div class="resource-name"><span>The Institute for Functional Medicine</span></div>
+        <div class="resource-detail">
+          Foundational explanation of what functional medicine is and how it differs from conventional care. <a href="https://www.ifm.org/functional-medicine" target="_blank" rel="noopener" class="link">ifm.org/functional-medicine</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Cleveland Clinic — Center for Functional Medicine</span></div>
+        <div class="resource-detail">
+          Institutional perspective from the largest functional medicine center in the U.S. Approachable explanations of the model. <a href="https://my.clevelandclinic.org/departments/functional-medicine" target="_blank" rel="noopener" class="link">my.clevelandclinic.org/departments/functional-medicine</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Dr. Mark Hyman</span></div>
+        <div class="resource-detail">
+          Most accessible functional medicine writer. Blog and "The Doctor's Farmacy" podcast cover gut health frequently. <a href="https://drhyman.com" target="_blank" rel="noopener" class="link">drhyman.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Chris Kresser</span></div>
+        <div class="resource-detail">
+          In-depth, well-cited articles on functional medicine, gut health, and ancestral approaches. <a href="https://chriskresser.com" target="_blank" rel="noopener" class="link">chriskresser.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Examine.com</span></div>
+        <div class="resource-detail">
+          Evidence-based supplement and nutrition database. Independent, no industry funding — useful for fact-checking any claim about a supplement or nutrient. <a href="https://examine.com" target="_blank" rel="noopener" class="link">examine.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Functional Medicine Coaching Academy</span></div>
+        <div class="resource-detail">
+          Educational background on the functional medicine framework, plus a directory of certified health coaches who work alongside practitioners. <a href="https://functionalmedicinecoaching.org" target="_blank" rel="noopener" class="link">functionalmedicinecoaching.org</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3b. PREVALENCE RESEARCH CITATIONS -->
+  <div class="resource-group">
+    <h3 class="resource-group-title">Prevalence Research — What to Expect</h3>
+    <p class="resource-group-desc">Primary literature behind the estimated prevalence figures in the What to Expect tab. All links go directly to PubMed search queries.</p>
+    <div class="resource-list">
+      <div class="resource-item">
+        <div class="resource-name"><span>SIBO in Diverticular Disease</span></div>
+        <div class="resource-detail">
+          Multiple prospective studies find SIBO in 35–55% of symptomatic diverticular disease patients via hydrogen/methane breath testing. Search: <em>"SIBO diverticular disease breath test"</em> on PubMed. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=SIBO+diverticular+disease+breath+test" target="_blank" rel="noopener" class="link">pubmed.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Gut Microbiome Dysbiosis in Diverticular Disease</span></div>
+        <div class="resource-detail">
+          Cross-study reviews consistently find measurable dysbiosis — reduced Faecalibacterium prausnitzii and Lactobacillus, elevated pro-inflammatory species — in 65–80% of diverticular disease patients. Search: <em>"diverticular disease gut microbiome dysbiosis"</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=diverticular+disease+gut+microbiome+dysbiosis" target="_blank" rel="noopener" class="link">pubmed.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Calprotectin Elevation Between Flares</span></div>
+        <div class="resource-detail">
+          Studies show elevated fecal calprotectin in approximately 45–60% of diverticular disease patients during clinical remission, confirming persistent low-grade inflammation. Search: <em>"calprotectin diverticular disease remission"</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=calprotectin+diverticular+disease+remission+inflammation" target="_blank" rel="noopener" class="link">pubmed.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Vitamin D &amp; Nutrient Deficiency in Diverticulitis</span></div>
+        <div class="resource-detail">
+          Cohort studies report Vitamin D deficiency in over 50% of diverticulitis patients; co-occurring magnesium, zinc, and B12 deficiencies compound this via malabsorption. Search: <em>"vitamin D deficiency diverticulitis"</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=vitamin+D+deficiency+diverticulitis+magnesium" target="_blank" rel="noopener" class="link">pubmed.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DIVERTICULITIS & ROOT CAUSES INFO -->
+  <div class="resource-group">
+    <h3 class="resource-group-title">Diverticulitis &amp; Root Causes Info</h3>
+    <p class="resource-group-desc">Sources backing up the science referenced throughout this guide.</p>
+    <div class="resource-list">
+      <div class="resource-item">
+        <div class="resource-name"><span>Mayo Clinic — Diverticulitis</span></div>
+        <div class="resource-detail">
+          Standard medical overview of symptoms, causes, and conventional treatment. Useful as a baseline reference. <a href="https://www.mayoclinic.org/diseases-conditions/diverticulitis" target="_blank" rel="noopener" class="link">mayoclinic.org/diseases-conditions/diverticulitis</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Cleveland Clinic — Diverticulitis</span></div>
+        <div class="resource-detail">
+          Conventional perspective with deeper context on flares, surgery indications, and recovery. <a href="https://my.clevelandclinic.org/health/diseases/10352-diverticulitis" target="_blank" rel="noopener" class="link">clevelandclinic.org/health/diseases/diverticulitis</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Dr. Will Bulsiewicz — The Plant Fed Gut</span></div>
+        <div class="resource-detail">
+          Gastroenterologist and author of <em>Fiber Fueled.</em> Deep, accessible work on gut microbiome, butyrate, plant diversity, and diverticular disease specifically. <a href="https://theplantfedgut.com" target="_blank" rel="noopener" class="link">theplantfedgut.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>ZOE Health</span></div>
+        <div class="resource-detail">
+          Microbiome research company co-founded by Tim Spector. Articles and podcasts covering gut diversity, fermented foods, and inflammation. <a href="https://zoe.com/learn" target="_blank" rel="noopener" class="link">zoe.com/learn</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Harvard Nutrition Source — The Microbiome</span></div>
+        <div class="resource-detail">
+          Peer-reviewed nutrition information on gut microbiome, fiber, polyphenols, and fermented foods. Conservative source for cross-checking claims. <a href="https://nutritionsource.hsph.harvard.edu/microbiome" target="_blank" rel="noopener" class="link">nutritionsource.hsph.harvard.edu/microbiome</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>PubMed — Diverticulitis &amp; Microbiome</span></div>
+        <div class="resource-detail">
+          Search the primary research directly. Try queries like <em>"diverticulitis microbiome"</em>, <em>"butyrate diverticular"</em>, <em>"Akkermansia colon"</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=diverticulitis+microbiome" target="_blank" rel="noopener" class="link">pubmed.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>SIBO Info — Dr. Allison Siebecker</span></div>
+        <div class="resource-detail">
+          Beyond the practitioner directory, this site has the most comprehensive plain-language explanation of SIBO mechanisms, testing, and treatment available. <a href="https://www.siboinfo.com" target="_blank" rel="noopener" class="link">siboinfo.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Cao et al. — Gut Microbiome in Women with Diverticulitis</span></div>
+        <div class="resource-detail">
+          Nature Communications, 2024. The largest and most methodologically rigorous microbiome study in diverticulitis to date (n=242, shotgun metagenomics + metabolomics). Confirmed butyrate-producer depletion and pro-inflammatory species enrichment as core findings. <a href="https://www.nature.com/articles/s41467-024-47859-4" target="_blank" rel="noopener" class="link">nature.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Portolese et al. — Microbiome of Complicated Diverticulitis</span></div>
+        <div class="resource-detail">
+          Diseases of the Colon &amp; Rectum, 2023 (n=83 surgical specimens). Identified sulfur-reducing and sulfur-oxidizing bacteria as the distinguishing microbial signature of complicated vs. uncomplicated diverticulitis — the specific pattern behind The Bare Earth. <a href="https://journals.lww.com/dcrjournal/Abstract/2023/05000/The_Microbiome_of_Complicated_Diverticulitis__An.12.aspx" target="_blank" rel="noopener" class="link">journals.lww.com</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Metatranscriptomic Analysis of Complicated Diverticulitis</span></div>
+        <div class="resource-detail">
+          PMC, 2025. First study to examine which microbes are functionally active (not just present) in complicated diverticulitis tissue. Found zero enriched metabolic pathways in diseased segments — the protective microbiome was functionally silent. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12210889/" target="_blank" rel="noopener" class="link">pmc.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Increased IBS Risk After Acute Diverticulitis</span></div>
+        <div class="resource-detail">
+          PMC, 2022. Documents the 4.7x increased risk of IBS diagnosis following acute diverticulitis — the research foundation for the Unhealthy Microbes in Soil pattern. Also shows IBS patients are nearly 4x more likely to develop diverticulitis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5731449/" target="_blank" rel="noopener" class="link">pmc.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name"><span>Resolution of Recurrent Diverticulitis After FMT</span></div>
+        <div class="resource-detail">
+          PubMed, 2020. Case study: 13-year history of multiply recurrent diverticulitis, two colon resections, numerous antibiotic courses — complete resolution after a single fecal microbiota transplant, with no recurrence at 20-month follow-up. <a href="https://pubmed.ncbi.nlm.nih.gov/32601752/" target="_blank" rel="noopener" class="link">pubmed.ncbi.nlm.nih.gov</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout terracotta">
+    <div class="callout-label">A practical heuristic</div>
+    <p>If a practitioner's website prominently features <em>nutrient IV drips</em> as their main offering and not much else, they're probably more on the wellness/aesthetic end of the spectrum than the clinical functional medicine end. Look for practitioners whose site emphasizes labs, diagnostic depth, and individualized protocols — not packages.</p>
+  </div>
+
+  <div class="panel-footer">
+    <div class="ornament">· · ·</div>
+    <p>The system isn't built to point you toward these. <em>You have to know where to look.</em></p>
+  </div>
+</section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="disclaimer">Educational reference · Not medical advice · Always coordinate with qualified practitioners</p>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('.root-cause-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.parentElement;
+      card.classList.toggle('expanded');
+    });
+  });
+
+  const firstRC = document.querySelector('.root-cause');
+  if (firstRC) firstRC.classList.add('expanded');
+
+  document.querySelectorAll('.test-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const isOpen = row.classList.contains('open');
+      document.querySelectorAll('.test-row.open').forEach(r => r.classList.remove('open'));
+      if (!isOpen) row.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
